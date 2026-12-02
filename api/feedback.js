@@ -11,7 +11,7 @@ const CORS = {
 };
 
 export default async function handler(req, res) {
-  res.set(CORS);
+  for (const [name, value] of Object.entries(CORS)) res.setHeader(name, value);
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST")
     return res.status(405).json({ error: "POST only." });
